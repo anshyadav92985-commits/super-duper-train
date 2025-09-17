@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      font-family: 'Arial', sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;   /* ऊपर-नीचे arrange करो */
+      align-items: center;      /* दोनों को बीच में रखो */
+      gap: 20px;                /* clock और marquee के बीच space */
+    }
+    .clock {
+      color: white;
+      font-size: 70px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px 50px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+    marquee {
+      font-size: 30px;
+      font-weight: bold;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="clock" id="clock">00:00:00</div>
+    <marquee behavior="alternate" direction="left">Yoo 
+    kal lookism ka 
+    episode ayega</marquee>
+  </div>
+
+  <script>
+    function updateClock() {
+      let now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      let seconds = now.getSeconds();
+
+      // दो अंकों में दिखाने के लिए
+      hours = (hours < 10 ? "0" : "") + hours;
+      minutes = (minutes < 10 ? "0" : "") + minutes;
+      seconds = (seconds < 10 ? "0" : "") + seconds;
+
+      document.getElementById("clock").innerText = hours + ":" + minutes + ":" + seconds;
+    }
+
+    // हर सेकंड update
+    setInterval(updateClock, 1000);
+    updateClock(); // तुरंत चलाने के लिए
+  </script>
+</body>
+</html>
